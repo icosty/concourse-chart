@@ -175,7 +175,7 @@ spec:
             name: {{ template "concourse.worker.fullname" . }}
         - name: concourse-keys
           secret:
-            secretName: {{ template "concourse.worker.fullname" . }}
+            secretName: {{ default (include "concourse.worker.fullname" .) .Values.worker.secretName }}
             defaultMode: 0400
             items:
               - key: host-key-pub
@@ -185,7 +185,7 @@ spec:
         {{- if and (not (kindIs "invalid" .Values.secrets.workerAdditionalCerts)) (.Values.secrets.workerAdditionalCerts | toString) }}
         - name: worker-additional-certs
           secret:
-            secretName: {{ template "concourse.worker.fullname" . }}
+            secretName: {{ default (include "concourse.worker.fullname" .) .Values.worker.secretName }}
             optional: true
             items:
               - key: worker-additional-certs
